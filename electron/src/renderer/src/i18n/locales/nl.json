@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "De frontend-logboekbuffer in het geheugen wissen?",
     "clear_backend_confirm": "De backend-runtime- en crashlogboeken wissen? Dit kan niet ongedaan worden gemaakt.",
     "llm_providers": "LLM-providers",
-    "llmp_desc": "Drijft de Cinematic- en Autofit-vertaling aan — de LLM herschrijft elke regel zodat die binnen het tijdsbudget van zijn segment past en de videotiming behouden blijft. Sleutels worden versleuteld opgeslagen; lokale providers (Ollama/LM Studio) blijven volledig offline.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "De als actief gemarkeerde provider antwoordt zodra de LLM-enginefamilie in de catalogus op \"OpenAI-compatibel\" staat.",
     "llmp_catalogue_link": "LLM-familie in de catalogus openen",
     "llmp_provider": "Provider",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "Installeren",
     "python_runtime_installing": "Afhankelijkheden installeren…",
     "python_runtime_repair_failed": "De installatie is niet voltooid. Uw opgeslagen interpreter is niet gewijzigd.",
-    "python_runtime_repair_blocked": "Automatische installatie is niet beschikbaar voor deze interpreter. Kies een andere omgeving."
+    "python_runtime_repair_blocked": "Automatische installatie is niet beschikbaar voor deze interpreter. Kies een andere omgeving.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Nog geen favorieten",

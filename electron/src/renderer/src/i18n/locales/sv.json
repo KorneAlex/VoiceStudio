@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "Rensa gränssnittsloggbufferten i minnet?",
     "clear_backend_confirm": "Rensa backend-runtime + kraschloggar? Detta kan inte ångras.",
     "llm_providers": "LLM-leverantörer",
-    "llmp_desc": "Driver Cinematic- och Autofit-översättning — LLM:en skriver om varje rad så att den ryms inom segmentets tidsbudget och videons timing hålls. Nycklar lagras krypterat; lokala leverantörer (Ollama/LM Studio) förblir helt offline.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "Leverantören som är markerad som aktiv är den som svarar när LLM-motorfamiljen i katalogen är inställd på \"OpenAI-kompatibel\".",
     "llmp_catalogue_link": "Öppna LLM-familjen i katalogen",
     "llmp_provider": "Leverantör",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "Installera",
     "python_runtime_installing": "Installerar beroenden…",
     "python_runtime_repair_failed": "Installationen slutfördes inte. Din sparade tolk är oförändrad.",
-    "python_runtime_repair_blocked": "Automatisk installation är inte tillgänglig för den här tolken. Välj en annan miljö."
+    "python_runtime_repair_blocked": "Automatisk installation är inte tillgänglig för den här tolken. Välj en annan miljö.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Inga favoriter än",

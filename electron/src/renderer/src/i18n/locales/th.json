@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "ล้างบัฟเฟอร์บันทึกส่วนหน้าในหน่วยความจำหรือไม่",
     "clear_backend_confirm": "ล้างรันไทม์แบ็กเอนด์ + บันทึกข้อขัดข้องใช่ไหม สิ่งนี้ไม่สามารถยกเลิกได้",
     "llm_providers": "ผู้ให้บริการ LLM",
-    "llmp_desc": "ขับเคลื่อนการแปลแบบ Cinematic และ Autofit — LLM จะเขียนแต่ละบรรทัดใหม่ให้พอดีกับเวลาของช่วงนั้น เพื่อคงจังหวะเวลาของวิดีโอไว้ คีย์ถูกเก็บแบบเข้ารหัส ผู้ให้บริการภายในเครื่อง (Ollama/LM Studio) ทำงานแบบออฟไลน์ทั้งหมด",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "ผู้ให้บริการที่ทำเครื่องหมายว่าใช้งานอยู่คือผู้ที่ตอบสนองเมื่อกลุ่มเอนจิน LLM ในแค็ตตาล็อกถูกตั้งเป็น \"เข้ากันได้กับ OpenAI\"",
     "llmp_catalogue_link": "เปิดกลุ่ม LLM ในแค็ตตาล็อก",
     "llmp_provider": "ผู้ให้บริการ",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "ติดตั้ง",
     "python_runtime_installing": "กำลังติดตั้งส่วนที่จำเป็น…",
     "python_runtime_repair_failed": "การติดตั้งไม่เสร็จสมบูรณ์ ตัวแปลภาษาที่บันทึกไว้ไม่เปลี่ยนแปลง",
-    "python_runtime_repair_blocked": "ตัวแปลภาษานี้ไม่รองรับการติดตั้งอัตโนมัติ โปรดเลือกสภาพแวดล้อมอื่น"
+    "python_runtime_repair_blocked": "ตัวแปลภาษานี้ไม่รองรับการติดตั้งอัตโนมัติ โปรดเลือกสภาพแวดล้อมอื่น",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "ยังไม่มีรายการโปรด",

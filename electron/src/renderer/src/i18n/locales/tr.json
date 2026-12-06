@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "Bellek içi ön uç günlük arabelleği temizlensin mi?",
     "clear_backend_confirm": "Arka uç çalışma zamanı + kilitlenme günlükleri temizlensin mi? Bu geri alınamaz.",
     "llm_providers": "LLM sağlayıcıları",
-    "llmp_desc": "Cinematic ve Autofit çevirisini çalıştırır — LLM her satırı, bölümünün süre bütçesine sığacak şekilde yeniden yazar; böylece videonun zamanlaması korunur. Anahtarlar şifrelenmiş olarak saklanır; yerel sağlayıcılar (Ollama/LM Studio) tamamen çevrimdışı kalır.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "Katalogda LLM motor ailesi \"OpenAI uyumlu\" olarak ayarlandığında, etkin olarak işaretlenen sağlayıcı yanıt verir.",
     "llmp_catalogue_link": "Katalogda LLM ailesini aç",
     "llmp_provider": "Sağlayıcı",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "Yükle",
     "python_runtime_installing": "Bağımlılıklar kuruluyor…",
     "python_runtime_repair_failed": "Kurulum tamamlanmadı. Kayıtlı yorumlayıcınız değişmedi.",
-    "python_runtime_repair_blocked": "Bu yorumlayıcı için otomatik kurulum kullanılamıyor. Başka bir ortam seçin."
+    "python_runtime_repair_blocked": "Bu yorumlayıcı için otomatik kurulum kullanılamıyor. Başka bir ortam seçin.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Henüz favori yok",

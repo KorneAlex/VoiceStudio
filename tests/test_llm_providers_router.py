@@ -170,7 +170,7 @@ def test_activation_rejects_incomplete_provider_without_changing_selection(setti
     _configure_groq(settings_mod)
     with pytest.raises(HTTPException) as err:
         settings_mod.save_llm_provider("custom", settings_mod._LLMProviderBody(
-            base_url="http://localhost:1234/v1", make_active=True))
+            base_url="not-a-valid-url", make_active=True))
     assert err.value.status_code == 400
     assert settings_mod.list_llm_providers()["active"] == "groq"
 
@@ -193,9 +193,8 @@ def test_probe_requires_usable_answer(settings_mod, monkeypatch, reply):
 
 def test_custom_models_can_be_fetched_before_selecting_model(settings_mod, monkeypatch):
     settings_mod.save_llm_provider("custom", settings_mod._LLMProviderBody(base_url="http://localhost:1234/v1"))
-    clients = _fake_openai(monkeypatch, models=["chat-model"])
-    assert settings_mod.test_llm_provider("custom")["kind"] == "config"
-    assert clients == []
+    _fake_openai(monkeypatch, models=["chat-model"])
+    # Model is optional for Custom — listing works before a model is selected.
     assert settings_mod.list_llm_provider_models("custom")["models"] == ["chat-model"]
 
 

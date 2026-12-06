@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "Xóa bộ đệm nhật ký lối vào trong bộ nhớ?",
     "clear_backend_confirm": "Xóa thời gian chạy phụ trợ + nhật ký sự cố? Điều này không thể hoàn tác được.",
     "llm_providers": "Nhà cung cấp LLM",
-    "llmp_desc": "Cung cấp năng lực cho bản dịch Cinematic và Autofit — LLM viết lại từng dòng cho vừa quỹ thời gian của phân đoạn để giữ đúng nhịp thời gian của video. Khóa được lưu ở dạng mã hóa; nhà cung cấp cục bộ (Ollama/LM Studio) hoạt động hoàn toàn ngoại tuyến.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "Nhà cung cấp được đánh dấu đang hoạt động là bên trả lời khi nhóm engine LLM trong danh mục được đặt là \"tương thích OpenAI\".",
     "llmp_catalogue_link": "Mở nhóm LLM trong danh mục",
     "llmp_provider": "Nhà cung cấp",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "Cài đặt",
     "python_runtime_installing": "Đang cài đặt phụ thuộc…",
     "python_runtime_repair_failed": "Cài đặt chưa hoàn tất. Trình thông dịch đã lưu không thay đổi.",
-    "python_runtime_repair_blocked": "Không thể cài đặt tự động cho trình thông dịch này. Hãy chọn môi trường khác."
+    "python_runtime_repair_blocked": "Không thể cài đặt tự động cho trình thông dịch này. Hãy chọn môi trường khác.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Chưa có mục yêu thích",

@@ -1227,7 +1227,7 @@
     "clear_frontend_confirm": "هل تريد مسح المخزن المؤقت لسجل الواجهة الأمامية في الذاكرة؟",
     "clear_backend_confirm": "هل تريد مسح وقت تشغيل الواجهة الخلفية + سجلات الأعطال؟ لا يمكن التراجع عن هذا.",
     "llm_providers": "مقدمو خدمات LLM",
-    "llmp_desc": "يشغّل ترجمة Cinematic وAutofit — يعيد نموذج اللغة (LLM) صياغة كل سطر ليناسب الوقت المتاح لمقطعه حتى يبقى توقيت الفيديو متوافقًا. تُخزَّن المفاتيح مشفّرة؛ ويعمل مقدمو الخدمة المحليون (Ollama/LM Studio) دون اتصال بالإنترنت تمامًا.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "المقدم المعلَّم كنشط هو من يستجيب عندما تكون عائلة محركات LLM في الكتالوج مضبوطة على \"متوافق مع OpenAI\".",
     "llmp_catalogue_link": "افتح عائلة LLM في الكتالوج",
     "llmp_provider": "مقدم الخدمة",
@@ -1587,7 +1587,13 @@
     "python_runtime_install_dialog_install": "تثبيت",
     "python_runtime_installing": "جارٍ تثبيت الاعتماديات…",
     "python_runtime_repair_failed": "لم يكتمل التثبيت. لم يتغير المفسّر المحفوظ.",
-    "python_runtime_repair_blocked": "التثبيت التلقائي غير متاح لهذا المفسّر. اختر بيئة أخرى."
+    "python_runtime_repair_blocked": "التثبيت التلقائي غير متاح لهذا المفسّر. اختر بيئة أخرى.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "لا توجد أصوات مفضلة بعد",

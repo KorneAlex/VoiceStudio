@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "Hapus buffer log frontend dalam memori?",
     "clear_backend_confirm": "Hapus runtime backend + log kerusakan? Hal ini tidak dapat dibatalkan.",
     "llm_providers": "Penyedia LLM",
-    "llmp_desc": "Menggerakkan terjemahan Cinematic & Autofit — LLM menulis ulang setiap baris agar sesuai dengan jatah waktu segmennya sehingga pengaturan waktu video tetap terjaga. Kunci disimpan terenkripsi; penyedia lokal (Ollama/LM Studio) sepenuhnya offline.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "Penyedia yang ditandai aktif adalah yang menjawab ketika keluarga mesin LLM di katalog disetel ke \"kompatibel OpenAI\".",
     "llmp_catalogue_link": "Buka keluarga LLM di katalog",
     "llmp_provider": "Penyedia",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "Instal",
     "python_runtime_installing": "Memasang dependensi…",
     "python_runtime_repair_failed": "Pemasangan tidak selesai. Interpreter tersimpan tidak berubah.",
-    "python_runtime_repair_blocked": "Pemasangan otomatis tidak tersedia untuk interpreter ini. Pilih lingkungan lain."
+    "python_runtime_repair_blocked": "Pemasangan otomatis tidak tersedia untuk interpreter ini. Pilih lingkungan lain.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Belum ada favorit",

@@ -1,5 +1,13 @@
 import { ModelBrandMark } from './model-list/model-brand';
-import { BrainIcon, CheckCircle2Icon, ListFilterIcon, PlugZapIcon, SaveIcon } from 'lucide-react';
+import {
+  BrainIcon,
+  CheckCircle2Icon,
+  ListFilterIcon,
+  PlugZapIcon,
+  PlusIcon,
+  SaveIcon,
+  Trash2Icon,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -187,14 +195,118 @@ export function LlmProviders() {
             active={query.data?.active === current.id}
           />
         )}
+        <AddRemoteProvider
+          onCreated={(id) => {
+            setSelected(id);
+            void client.invalidateQueries({ queryKey: ['llm-providers'] });
+          }}
+        />
       </div>
     </SettingsSection>
+  );
+}
+
+function AddRemoteProvider({ onCreated }: { onCreated: (id: string) => void }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const [fields, setFields] = useState({
+    display_name: '',
+    base_url: 'http://192.168.0.66/v1',
+    model: '',
+    api_key: '',
+  });
+  const submit = async () => {
+    setBusy(true);
+    setError(false);
+    try {
+      const data = await apiJson<{ created?: string }>(endpoint + '/remote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          display_name: fields.display_name.trim() || t('settings.llmp_remote_default_name'),
+          base_url: fields.base_url.trim(),
+          model: fields.model.trim(),
+          api_key: fields.api_key.trim() || undefined,
+        }),
+      });
+      if (data.created) onCreated(data.created);
+      setOpen(false);
+      setFields({ display_name: '', base_url: 'http://192.168.0.66/v1', model: '', api_key: '' });
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!open) {
+    return (
+      <div className="px-4 py-3">
+        <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+          <PlusIcon />
+          {t('settings.llmp_add_remote')}
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="divide-y divide-border/50 border-t border-border/50">
+      <p className="px-4 py-3 text-sm text-muted-foreground">{t('settings.llmp_remote_desc')}</p>
+      <SettingsRow id="remote-display-name" title={t('settings.llmp_remote_name')}>
+        <Input
+          value={fields.display_name}
+          disabled={busy}
+          placeholder={t('settings.llmp_remote_default_name')}
+          onChange={(e) => setFields((f) => ({ ...f, display_name: e.target.value }))}
+        />
+      </SettingsRow>
+      <SettingsRow id="remote-base-url" title={t('settings.llmp_base_url')}>
+        <Input
+          value={fields.base_url}
+          disabled={busy}
+          onChange={(e) => setFields((f) => ({ ...f, base_url: e.target.value }))}
+        />
+      </SettingsRow>
+      <SettingsRow id="remote-api-key" title={t('settings.llmp_api_key')}>
+        <Input
+          type="password"
+          autoComplete="off"
+          value={fields.api_key}
+          disabled={busy}
+          onChange={(e) => setFields((f) => ({ ...f, api_key: e.target.value }))}
+        />
+      </SettingsRow>
+      <SettingsRow id="remote-model" title={t('settings.llmp_model')}>
+        <Input
+          value={fields.model}
+          disabled={busy}
+          placeholder={t('settings.llmp_model_placeholder')}
+          onChange={(e) => setFields((f) => ({ ...f, model: e.target.value }))}
+        />
+      </SettingsRow>
+      <div className="flex flex-wrap gap-2 px-4 py-3">
+        <Button size="sm" disabled={busy || !fields.base_url.trim()} onClick={() => void submit()}>
+          {t('settings.llmp_add_remote_confirm')}
+        </Button>
+        <Button size="sm" variant="ghost" disabled={busy} onClick={() => setOpen(false)}>
+          {t('common.cancel')}
+        </Button>
+      </div>
+      {error && (
+        <p role="alert" className="px-4 text-sm text-destructive">
+          {t('settings.llmp_save_failed')}
+        </p>
+      )}
+    </div>
   );
 }
 function ProviderForm({ provider, active }: { provider: Provider; active: boolean }) {
   const { t } = useTranslation();
   const client = useQueryClient();
+  const isRemote = provider.id.startsWith('remote-');
   const [fields, setFields] = useState({
+    display_name: provider.display_name,
     base_url: provider.base_url,
     model: provider.model,
     account_id: provider.account_id || '',
@@ -230,6 +342,7 @@ function ProviderForm({ provider, active }: { provider: Provider; active: boolea
     try {
       // Never probe stale saved values after a failed save. Blank key preserves it.
       const body = {
+        ...(isRemote ? { display_name: fields.display_name.trim() } : {}),
         ...(!provider.base_url_from_env ? { base_url: fields.base_url.trim() } : {}),
         ...(!provider.model_from_env ? { model: fields.model.trim() } : {}),
         ...(provider.needs_account && !provider.account_from_env
@@ -339,6 +452,16 @@ function ProviderForm({ provider, active }: { provider: Provider; active: boolea
       {provider.transport === 'sdk' && (
         <p className="px-4 py-3 text-sm text-muted-foreground">{t('settings.llmp_sdk_help')}</p>
       )}
+      {isRemote && (
+        <SettingsRow id="llm-display-name" title={t('settings.llmp_remote_name')}>
+          <Input
+            aria-label={t('settings.llmp_remote_name')}
+            value={fields.display_name}
+            disabled={busy}
+            onChange={(event) => change('display_name', event.target.value)}
+          />
+        </SettingsRow>
+      )}
       {provider.needs_account &&
         field('account_id', 'llmp_account_id', Boolean(provider.account_from_env))}
       {provider.transport === 'cli' ? null : provider.local ? (
@@ -427,6 +550,28 @@ function ProviderForm({ provider, active }: { provider: Provider; active: boolea
           <SaveIcon />
           {t('settings.llmp_save')}
         </Button>
+        {isRemote && (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={busy}
+            onClick={async () => {
+              if (!window.confirm(t('settings.llmp_remote_delete_confirm'))) return;
+              setBusy(true);
+              try {
+                await apiJson(endpoint + '/remote/' + encodeURIComponent(provider.id), {
+                  method: 'DELETE',
+                });
+                await client.invalidateQueries({ queryKey: ['llm-providers'] });
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            <Trash2Icon />
+            {t('common.delete')}
+          </Button>
+        )}
       </div>
       {busy && (
         <p role="status" className="px-4 py-3 text-xs">

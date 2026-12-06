@@ -1211,7 +1211,7 @@
     "clear_frontend_confirm": "Wyczyścić bufor dziennika w pamięci?",
     "clear_backend_confirm": "Wyczyścić środowisko wykonawcze backendu i dzienniki awarii? Tego nie można cofnąć.",
     "llm_providers": "Dostawcy LLM",
-    "llmp_desc": "Zasila tłumaczenie Cinematic i Autofit — LLM przeredagowuje każdą linię tak, aby zmieściła się w budżecie czasowym swojego segmentu i synchronizacja wideo została zachowana. Klucze są przechowywane w postaci zaszyfrowanej; lokalni dostawcy (Ollama/LM Studio) działają całkowicie offline.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "Dostawca oznaczony jako aktywny odpowiada zawsze, gdy rodzina silników LLM w katalogu jest ustawiona na „zgodny z OpenAI”.",
     "llmp_catalogue_link": "Otwórz rodzinę LLM w katalogu",
     "llmp_provider": "Dostawca",
@@ -1571,7 +1571,13 @@
     "python_runtime_install_dialog_install": "Zainstaluj",
     "python_runtime_installing": "Instalowanie zależności…",
     "python_runtime_repair_failed": "Instalacja nie została ukończona. Zapisany interpreter pozostaje bez zmian.",
-    "python_runtime_repair_blocked": "Automatyczna instalacja jest niedostępna dla tego interpretera. Wybierz inne środowisko."
+    "python_runtime_repair_blocked": "Automatyczna instalacja jest niedostępna dla tego interpretera. Wybierz inne środowisko.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Brak ulubionych głosów",

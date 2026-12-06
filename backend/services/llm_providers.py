@@ -234,18 +234,118 @@ _PROVIDERS: tuple[Provider, ...] = (
     Provider("custom", "Custom (OpenAI-compatible)", "", "",
              key_envs=("TRANSLATE_API_KEY",), base_url_env="TRANSLATE_BASE_URL",
              model_env="TRANSLATE_MODEL", key_optional=True,
-             notes="Any OpenAI-compatible host. Set Base URL + Model (+ key)."),
+             model_is_placeholder=True,
+             notes="Any OpenAI-compatible host. Set Base URL + Model (+ key), or "
+                   "leave Model empty and use Fetch models."),
 )
 
 _BY_ID: dict[str, Provider] = {p.id: p for p in _PROVIDERS}
+_REMOTE_PROVIDERS_KEY = "llm.remote_providers"
+_REMOTE_ID_PREFIX = "remote-"
+
+
+def _load_remote_specs() -> list[dict]:
+    from services import settings_store
+
+    raw = (settings_store.get_text(_REMOTE_PROVIDERS_KEY) or "").strip()
+    if not raw:
+        return []
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError:
+        logger.warning("llm.remote_providers is not valid JSON — ignoring")
+        return []
+    if not isinstance(payload, list):
+        return []
+    specs: list[dict] = []
+    for entry in payload:
+        if not isinstance(entry, dict):
+            continue
+        pid = str(entry.get("id") or "").strip()
+        if not pid.startswith(_REMOTE_ID_PREFIX):
+            continue
+        display_name = str(entry.get("display_name") or "").strip() or "Remote LLM"
+        base_url = str(entry.get("base_url") or "").strip()
+        model = str(entry.get("model") or "").strip()
+        specs.append({"id": pid, "display_name": display_name, "base_url": base_url, "model": model})
+    return specs
+
+
+def _persist_remote_specs(specs: list[dict]) -> None:
+    from services import settings_store
+
+    settings_store.set_text(_REMOTE_PROVIDERS_KEY, json.dumps(specs))
+
+
+def _provider_from_remote_spec(spec: dict) -> Provider:
+    return Provider(
+        spec["id"],
+        spec["display_name"],
+        spec.get("base_url", ""),
+        spec.get("model", ""),
+        key_optional=True,
+        model_is_placeholder=True,
+        transport="openai",
+        notes="Your OpenAI-compatible server (vLLM, LiteLLM, text-generation-webui, etc.). "
+              "Powers every LLM skill when selected as the active provider.",
+    )
+
+
+def is_remote_provider_id(pid: str) -> bool:
+    return pid.startswith(_REMOTE_ID_PREFIX)
 
 
 def all_providers() -> tuple[Provider, ...]:
-    return _PROVIDERS
+    remotes = tuple(_provider_from_remote_spec(spec) for spec in _load_remote_specs())
+    return _PROVIDERS + remotes
 
 
 def get_provider(pid: str) -> Optional[Provider]:
-    return _BY_ID.get(pid)
+    builtin = _BY_ID.get(pid)
+    if builtin is not None:
+        return builtin
+    for spec in _load_remote_specs():
+        if spec["id"] == pid:
+            return _provider_from_remote_spec(spec)
+    return None
+
+
+def create_remote_provider(
+    *,
+    display_name: str,
+    base_url: str,
+    model: str = "",
+    api_key: str = "",
+) -> str:
+    """Add a user-defined OpenAI-compatible endpoint. Returns the new provider id."""
+    import secrets
+
+    name = (display_name or "").strip() or "Remote LLM"
+    url = (base_url or "").strip()
+    if not url:
+        raise ValueError("base_url is required")
+    pid = _REMOTE_ID_PREFIX + secrets.token_hex(4)
+    specs = _load_remote_specs()
+    specs.append({"id": pid, "display_name": name, "base_url": url, "model": (model or "").strip()})
+    _persist_remote_specs(specs)
+    if api_key:
+        save_key(pid, api_key.strip())
+    return pid
+
+
+def delete_remote_provider(pid: str) -> None:
+    if not is_remote_provider_id(pid) or get_provider(pid) is None:
+        raise ValueError(f"unknown remote provider {pid!r}")
+    from services import settings_store
+
+    specs = [s for s in _load_remote_specs() if s["id"] != pid]
+    _persist_remote_specs(specs)
+    settings_store.set_secret(SECRET_PREFIX + pid, "")
+    for suffix in (_BASE_URL_KEY, _MODEL_KEY, _PLAIN_HTTP_KEY, f"llm.account."):
+        settings_store.set_text(suffix + pid, "")
+    forget_discovered_models(pid)
+    if stored_active_provider_id() == pid:
+        settings_store.set_text(_ACTIVE_PROVIDER_KEY, "")
 
 
 # ── Field resolution (env → store → default) ──────────────────────────────
@@ -670,7 +770,7 @@ def stored_active_provider_id() -> Optional[str]:
     """
     from services import settings_store
     stored = settings_store.get_text(_ACTIVE_PROVIDER_KEY)
-    return stored if stored and stored in _BY_ID else None
+    return stored if stored and get_provider(stored) is not None else None
 
 
 def active_provider_id() -> Optional[str]:
@@ -681,7 +781,7 @@ def active_provider_id() -> Optional[str]:
     explicit selection resolve to ``custom`` (its envs are TRANSLATE_*).
     """
     env_pick = os.environ.get("LLM_DEFAULT_PROVIDER")
-    if env_pick and env_pick in _BY_ID:
+    if env_pick and get_provider(env_pick) is not None:
         return env_pick
     stored = stored_active_provider_id()
     if stored:
@@ -692,7 +792,7 @@ def active_provider_id() -> Optional[str]:
     # Auto-select only a provider with a real key. Local providers (Ollama/
     # LM Studio) are *always* "configured" (no key needed) but we must NOT
     # assume their server is running — they require an explicit selection.
-    for p in _PROVIDERS:
+    for p in all_providers():
         if not p.local and p.transport != "cli" and has_key(p) and is_configured(p):
             return p.id
     return None
@@ -700,22 +800,46 @@ def active_provider_id() -> Optional[str]:
 
 def set_active_provider(pid: str) -> None:
     from services import settings_store
-    if pid not in _BY_ID:
+    if get_provider(pid) is None:
         raise ValueError(f"unknown provider {pid!r}")
     settings_store.set_text(_ACTIVE_PROVIDER_KEY, pid)
 
 
 def active_provider() -> Optional[Provider]:
     pid = active_provider_id()
-    return _BY_ID.get(pid) if pid else None
+    return get_provider(pid) if pid else None
 
 
 # ── UI + persistence helpers ──────────────────────────────────────────────
 
+def _sync_remote_spec_fields(
+    pid: str, *, display_name: Optional[str] = None, base_url: Optional[str] = None, model: Optional[str] = None
+) -> None:
+    if not is_remote_provider_id(pid):
+        return
+    specs = _load_remote_specs()
+    changed = False
+    for spec in specs:
+        if spec["id"] != pid:
+            continue
+        if display_name is not None:
+            spec["display_name"] = (display_name or "").strip() or "Remote LLM"
+            changed = True
+        if base_url is not None:
+            spec["base_url"] = (base_url or "").strip()
+            changed = True
+        if model is not None:
+            spec["model"] = (model or "").strip()
+            changed = True
+        break
+    if changed:
+        _persist_remote_specs(specs)
+
+
 def save_key(pid: str, api_key: str) -> None:
     """Persist (encrypted) or clear an API key for a provider."""
     from services import settings_store
-    if pid not in _BY_ID:
+    if get_provider(pid) is None:
         raise ValueError(f"unknown provider {pid!r}")
     settings_store.set_secret(SECRET_PREFIX + pid, api_key or "")
 
@@ -725,9 +849,9 @@ def save_overrides(pid: str, *, base_url: Optional[str] = None,
                    account_id: Optional[str] = None,
                    allow_plain_http: Optional[bool] = None) -> None:
     from services import settings_store
-    if pid not in _BY_ID:
+    p = get_provider(pid)
+    if p is None:
         raise ValueError(f"unknown provider {pid!r}")
-    p = _BY_ID[pid]
     if base_url is not None:
         bu = base_url.strip()
         # Never freeze an override that equals the built-in default. Critical
@@ -747,12 +871,13 @@ def save_overrides(pid: str, *, base_url: Optional[str] = None,
         settings_store.set_text(f"llm.account.{pid}", account_id.strip())
     if allow_plain_http is not None and p.transport == "openai":
         settings_store.set_text(_PLAIN_HTTP_KEY + pid, "1" if allow_plain_http else "")
+    _sync_remote_spec_fields(pid, base_url=base_url, model=model)
 
 
 def _active_env_pin() -> Optional[str]:
     """The provider id pinned by ``LLM_DEFAULT_PROVIDER`` (if set + valid)."""
     pick = os.environ.get("LLM_DEFAULT_PROVIDER")
-    return pick if pick and pick in _BY_ID else None
+    return pick if pick and get_provider(pick) is not None else None
 
 
 def describe(p: Provider) -> dict:

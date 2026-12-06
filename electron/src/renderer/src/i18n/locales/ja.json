@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "メモリ内のフロントエンド ログ バッファをクリアしますか?",
     "clear_backend_confirm": "バックエンド ランタイムとクラッシュ ログをクリアしますか?これを元に戻すことはできません。",
     "llm_providers": "LLM プロバイダー",
-    "llmp_desc": "Cinematic・Autofit 翻訳を支える機能です。LLM が各行をセグメントの時間枠に収まるように書き換え、動画のタイミングを保ちます。キーは暗号化して保存され、ローカルプロバイダー（Ollama/LM Studio）は完全にオフラインで動作します。",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "カタログで LLM エンジンファミリーが「OpenAI 互換」に設定されている間は、アクティブに設定されたプロバイダーが応答します。",
     "llmp_catalogue_link": "カタログで LLM ファミリーを開く",
     "llmp_provider": "プロバイダー",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "インストール",
     "python_runtime_installing": "依存パッケージをインストール中…",
     "python_runtime_repair_failed": "インストールは完了しませんでした。保存済みのインタープリターは変更されていません。",
-    "python_runtime_repair_blocked": "このインタープリターには自動インストールできません。別の環境を選択してください。"
+    "python_runtime_repair_blocked": "このインタープリターには自動インストールできません。別の環境を選択してください。",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "お気に入りはまだありません",

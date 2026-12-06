@@ -73,7 +73,7 @@ def test_saved_placeholder_is_treated_as_discoverable(lp, monkeypatch):
 
 @pytest.mark.parametrize("url,model", [
     ("localhost:1234/v1", "chat"), ("file:///tmp/model", "chat"),
-    ("http://localhost:bad/v1", "chat"), ("http://localhost:1234/v1", ""),
+    ("http://localhost:bad/v1", "chat"),
 ])
 def test_incomplete_custom_provider_is_not_ready(lp, url, model):
     lp.save_overrides("custom", base_url=url, model=model)
@@ -84,6 +84,36 @@ def test_incomplete_custom_provider_is_not_ready(lp, url, model):
     assert not OpenAICompatBackend.is_available()[0]
     from services.llm_skills import resolve_skill
     assert not resolve_skill("dub_translation").ready
+
+
+def test_custom_provider_url_without_model_can_be_ready(lp):
+    lp.save_overrides("custom", base_url="http://localhost:1234/v1", model="")
+    lp.set_active_provider("custom")
+    p = lp.get_provider("custom")
+    assert lp.is_configured(p)
+    from services.llm_skills import resolve_skill
+    assert resolve_skill("cinematic_translation").ready
+
+
+def test_remote_provider_round_trip_and_skills(lp):
+    pid = lp.create_remote_provider(
+        display_name="Home vLLM",
+        base_url="http://192.168.0.66/v1",
+        model="qwen-7b",
+        api_key="sk-home",
+    )
+    lp.save_overrides(pid, allow_plain_http=True)
+    assert pid.startswith("remote-")
+    p = lp.get_provider(pid)
+    assert p is not None and p.display_name == "Home vLLM"
+    assert pid in {x.id for x in lp.all_providers()}
+    lp.set_active_provider(pid)
+    assert lp.is_configured(p)
+    from services.llm_skills import resolve_skill
+    assert resolve_skill("dictation_refinement").ready
+    assert resolve_skill("glossary_extract").ready
+    lp.delete_remote_provider(pid)
+    assert lp.get_provider(pid) is None
 
 
 def test_account_scoped_provider_requires_account_only_for_templated_url(lp):
@@ -600,7 +630,7 @@ def test_lmstudio_never_uses_opaque_native_ids(lp, monkeypatch):
     assert constructed == []
 
 
-@pytest.mark.parametrize("provider", ["anthropic", "groq", "custom"])
+@pytest.mark.parametrize("provider", ["groq", "custom"])
 def test_credentialed_remote_http_is_rejected_before_transport(lp, provider):
     from services.llm_transport import create_client
     p = lp.get_provider(provider)

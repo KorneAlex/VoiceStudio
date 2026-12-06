@@ -1195,7 +1195,7 @@
     "clear_frontend_confirm": "इन-मेमोरी फ़्रंटएंड लॉग बफ़र साफ़ करें?",
     "clear_backend_confirm": "बैकएंड रनटाइम + क्रैश लॉग साफ़ करें? इसे असंपादित नहीं किया जा सकता है।",
     "llm_providers": "LLM प्रदाता",
-    "llmp_desc": "Cinematic और Autofit अनुवाद को संचालित करता है — LLM हर पंक्ति को इस तरह फिर से लिखता है कि वह अपने खंड के समय-बजट में फ़िट हो और वीडियो की टाइमिंग बनी रहे। कुंजियाँ एन्क्रिप्ट करके संग्रहीत की जाती हैं; स्थानीय प्रदाता (Ollama/LM Studio) पूरी तरह ऑफ़लाइन रहते हैं।",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "सक्रिय चिह्नित प्रदाता ही जवाब देता है, जब कैटलॉग में LLM इंजन परिवार \"OpenAI-संगत\" पर सेट हो।",
     "llmp_catalogue_link": "कैटलॉग में LLM परिवार खोलें",
     "llmp_provider": "प्रदाता",
@@ -1555,7 +1555,13 @@
     "python_runtime_install_dialog_install": "इंस्टॉल करें",
     "python_runtime_installing": "निर्भरताएँ स्थापित हो रही हैं…",
     "python_runtime_repair_failed": "स्थापना पूरी नहीं हुई। सहेजा गया इंटरप्रेटर अपरिवर्तित है।",
-    "python_runtime_repair_blocked": "इस इंटरप्रेटर के लिए स्वचालित स्थापना उपलब्ध नहीं है। दूसरा परिवेश चुनें।"
+    "python_runtime_repair_blocked": "इस इंटरप्रेटर के लिए स्वचालित स्थापना उपलब्ध नहीं है। दूसरा परिवेश चुनें।",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "अभी कोई पसंदीदा आवाज़ नहीं है",

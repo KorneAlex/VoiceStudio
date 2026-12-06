@@ -1197,7 +1197,7 @@
     "clear_frontend_confirm": "Effacer le tampon du journal frontal en mémoire ?",
     "clear_backend_confirm": "Effacer le runtime backend + les journaux de crash ? Cela ne peut pas être annulé.",
     "llm_providers": "Fournisseurs LLM",
-    "llmp_desc": "Alimente la traduction Cinematic et Autofit — le LLM reformule chaque ligne pour respecter le budget temps de son segment afin de préserver le timing de la vidéo. Les clés sont stockées chiffrées ; les fournisseurs locaux (Ollama/LM Studio) restent entièrement hors ligne.",
+    "llmp_desc": "Powers every LLM skill (dub translation, Cinematic & Autofit, glossary extract, dictation cleanup, and more). Pick Custom or add your own OpenAI-compatible server — vLLM, LiteLLM, or a LAN box at http://192.168.x.x/v1. Keys are stored encrypted; enable plain HTTP on LAN when the server has no TLS.",
     "llmp_catalogue_note": "Le fournisseur marqué comme actif est celui qui répond dès que la famille de moteurs LLM du catalogue est réglée sur « compatible OpenAI ».",
     "llmp_catalogue_link": "Ouvrir la famille LLM dans le catalogue",
     "llmp_provider": "Fournisseur",
@@ -1557,7 +1557,13 @@
     "python_runtime_install_dialog_install": "Installer",
     "python_runtime_installing": "Installation des dépendances…",
     "python_runtime_repair_failed": "L’installation n’a pas abouti. Votre interpréteur enregistré reste inchangé.",
-    "python_runtime_repair_blocked": "L’installation automatique est indisponible pour cet interpréteur. Choisissez un autre environnement."
+    "python_runtime_repair_blocked": "L’installation automatique est indisponible pour cet interpréteur. Choisissez un autre environnement.",
+    "llmp_add_remote": "Add OpenAI-compatible server",
+    "llmp_add_remote_confirm": "Add server",
+    "llmp_remote_desc": "Register a remote or LAN OpenAI-compatible API. After saving, use Connect & enable, then route skills in LLM Skills (or leave them on the active provider).",
+    "llmp_remote_name": "Display name",
+    "llmp_remote_default_name": "My LLM server",
+    "llmp_remote_delete_confirm": "Remove this server from VoiceStudio? Keys and settings for it will be deleted."
   },
   "gallery": {
     "empty_favorites": "Aucun favori pour le moment",

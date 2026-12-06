@@ -736,6 +736,7 @@ class _LLMProviderBody(BaseModel):
     api_key: str | None = Field(None, description="API key; '' clears it, None leaves unchanged")
     base_url: str | None = None
     model: str | None = None
+    display_name: str | None = Field(None, description="Remote provider label (remote-* ids only)")
     account_id: str | None = Field(None, description="Cloudflare account id")
     allow_plain_http: bool | None = Field(
         None, description="Allow an API key over plain HTTP to a private-IP LAN host")
@@ -745,6 +746,13 @@ class _LLMProviderBody(BaseModel):
 
 class _LLMActiveBody(BaseModel):
     provider: str = Field(..., description="provider id to activate")
+
+
+class _RemoteProviderCreate(BaseModel):
+    display_name: str = Field(..., description="Label shown in Settings → Models → LLM")
+    base_url: str = Field(..., description="OpenAI-compatible root, e.g. http://192.168.0.66/v1")
+    model: str = ""
+    api_key: str | None = None
 
 
 @router.get("/llm-providers")
@@ -785,6 +793,8 @@ def save_llm_provider(provider_id: str, body: _LLMProviderBody):
         provider_id, base_url=body.base_url, model=body.model,
         account_id=body.account_id, allow_plain_http=body.allow_plain_http,
     )
+    if body.display_name is not None:
+        llm_providers._sync_remote_spec_fields(provider_id, display_name=body.display_name)
     # An explicit save also claims the active slot when the user has never
     # chosen a provider (#963). Without this, a saved-and-tested local
     # provider (Ollama/LM Studio) evaporates on restart: active_provider_id()
@@ -800,6 +810,34 @@ def save_llm_provider(provider_id: str, body: _LLMProviderBody):
         and llm_providers.is_configured(p)
     ):
         llm_providers.set_active_provider(provider_id)
+    return list_llm_providers()
+
+
+@router.post("/llm-providers/remote")
+def create_remote_llm_provider(body: _RemoteProviderCreate):
+    """Register a user-owned OpenAI-compatible endpoint (LAN or remote)."""
+    from services import llm_providers
+
+    try:
+        pid = llm_providers.create_remote_provider(
+            display_name=body.display_name,
+            base_url=body.base_url,
+            model=body.model,
+            api_key=body.api_key or "",
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {**list_llm_providers(), "created": pid}
+
+
+@router.delete("/llm-providers/remote/{provider_id}")
+def delete_remote_llm_provider(provider_id: str):
+    from services import llm_providers
+
+    try:
+        llm_providers.delete_remote_provider(provider_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return list_llm_providers()
 
 
